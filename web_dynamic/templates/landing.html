@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='styles/landing.css') }}">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <title>速购乐：登陆页</title>
+    <style>
+        .feature-image img {
+            width: 200px;
+            height: auto;
+        }
+        .container1 p {
+            text-align: center;
+        }
+        .feature {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        .feature:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+        .feature-content {
+            flex: 1;
+            padding: 20px;
+        }
+        .feature-image {
+            flex: 0 0 150px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <header class="landing-header">
+        <div class="container2">
+            <img src="{{ url_for('static', filename='images/logo.png') }}" alt="封面图片" style="width: 200px; height: auto;">
+            <h1 class="landing-title">速购乐</h1>
+            <p class="landing-description">速购乐是一个在线杂货购物平台，允许用户在家购物并将商品送到他们的家门口。</p>
+            <p class="landing-description">该项目旨在解决杂货店排队等待时间长的问题，使购物变得更加方便和可访问。</p>
+            <a href="{{ url_for('home') }}" class="button">访问速购乐</a>
+        </div>
+    </header>
+
+    <!-- 特点部分 -->
+    <section id="features">
+        <div class="container">
+            <h2>主要亮点</h2>
+            <div class="feature">
+                <div class="feature-image">
+                    <img src="{{ url_for('static', filename='images/features1.jpg') }}" alt="特点1">
+                </div>
+                <div class="feature-content">
+                    <h3>方便购物</h3>
+                    <p>随时随地购物，从新鲜农产品到基本生活用品，所有商品都能方便地送到您家门口。</p>
+                    <p>我们平台提供全天候服务，无论您身在何处，只需几分钟即可完成购物，享受便捷的在线支付和快速的送货服务。</p>
+                    <p>无论您是忙碌的上班族还是居家人士，都能轻松找到您所需的商品并快速下单。</p>
+                </div>
+            </div>
+            <div class="feature">
+                <div class="feature-content">
+                    <h3>种类繁多</h3>
+                    <p>从丰富的选择中挑选新鲜农产品、基本生活用品、乳制品、饮料、零食等，随时随地购物。</p>
+                    <p>我们拥有多种商品分类，确保满足您的所有需求。您可以轻松找到日常所需的各种商品，包括有机食品、无麸质产品和特殊饮食需求的商品。</p>
+                    <p>不断更新的库存和特价商品，让您在购物时有更多选择，享受购物的乐趣。</p>
+                </div>
+                <div class="feature-image">
+                    <img src="{{ url_for('static', filename='images/2features.jpg') }}" alt="特点2">
+                </div>
+            </div>
+            <div class="feature">
+                <div class="feature-image">
+                    <img src="{{ url_for('static', filename='images/features3.jpg') }}" alt="特点3">
+                </div>
+                <div class="feature-content">
+                    <h3>轻松结账</h3>
+                    <p>享受无忧的购物体验，简化的结账流程和多种安全支付选项。选择方便的支付方式，实现无缝购物。</p>
+                    <p>我们支持多种支付方式，包括信用卡、借记卡、电子钱包和货到付款，确保您的支付过程安全、快捷。</p>
+                    <p>简化的结账流程，让您在购物完成后无需等待，快速完成支付并享受送货上门服务。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 关于部分 -->
+    <section id="about">
+        <div class="container1">
+            <h2>关于</h2>
+            <p>速购乐的灵感来源于我们对提供方便获取高质量食品杂货的热情。这个项目让我们展示了在web开发、数据库系统和创建无缝用户体验方面的技能。</p>
+        </div>
+    </section>
+</body>
+</html>

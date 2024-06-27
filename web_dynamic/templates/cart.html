@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Icons" rel="stylesheet">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='styles/cart.css') }}">
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='styles/header.css') }}">
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='styles/footer.css') }}">
+    <title>新鲜篮子：购物车</title>
+</head>
+<body>
+    <h1>购物车</h1>
+
+    <table>
+        <thead>
+            <tr>
+                <th>编号</th>
+                <th>名称</th>
+                <th>描述</th>
+                <th>价格</th>
+                <th>图片</th>
+                <th>类别</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for product in cart_products %}
+            <tr>
+                <td>{{ product[0] }}</td>
+                <td><b>{{ product[1] }}</b></td>
+                <td>{{ product[2] }}</td>
+                <td>{{ product[3] }} </td>
+                <td><img src="{{ url_for('static', filename=product[4]) }}" alt="{{ product[4] }}"></td>
+                <td>{{ product[5] }}</td>
+                <td>
+                    <form action="{{ url_for('remove_from_cart') }}" method="POST">
+                        <input type="hidden" name="product_id" value="{{ product[0] }}">
+                        <button type="submit">移除</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <p class="total-price">总价：{{ total_price }} ¥</p>
+
+    <div class="buttons">
+        <form action="{{ url_for('products') }}">
+            <button type="submit">继续购物</button>
+        </form>
+        <form action="{{ url_for('shipping') }}" method="GET">
+            <button type="submit">下一步</button>
+        </form>
+    </div>
+    <footer>
+        <div class="container">
+          <div class="footer-logo">
+            <img src="{{ url_for('static', filename='images/logo.png') }}" alt="新鲜篮子Logo">
+          </div>
+          <div class="footer-columns">
+            <div class="footer-column">
+            </div>
+          </div>
+          <div class="footer-bottom">
+            <p>© 2024 速购乐 · 版权所有</p>
+          </div>
+        </div>
+    </footer>
+</body>
+</html>

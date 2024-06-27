@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='styles/recipe.css') }}">
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='styles/header.css') }}">
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='styles/footer.css') }}">
+    <script src="{{ url_for('static', filename='scripts/recipe.js') }}"></script>
+    <title>速购乐：食谱</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+        }
+        .recipe-details {
+            text-align: center;
+            margin: 20px;
+        }
+        .recipe-details h2 {
+            margin-bottom: 20px;
+        }
+        .recipe-container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        .recipe-container img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+            margin: 0 auto;
+        }
+        .recipe-container h3 {
+            margin-top: 20px;
+        }
+        .recipe-container ul, .recipe-container ol {
+            text-align: left;
+            display: inline-block;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+  <header class="header">
+    <div class="container">
+      <div class="logo">
+        <a href="#"><img src="{{ url_for('static', filename='images/logo.png') }}" alt="标志"></a>
+      </div>
+      <div class="menu-toggle">
+        <i class="material-icons">menu</i>
+      </div>
+      <nav class="show-menu">
+        <ul>
+          <li><a href="{{ url_for('home') }}">主页</a></li>
+          <li><a href="{{ url_for('products') }}">商店</a></li>
+          <li><a href="{{ url_for('recipe') }}">食谱</a></li>
+          <li>
+            <form action="/search" method="GET">
+              <input type="search" name="query" placeholder="搜索杂货店...">
+              <button type="submit"><i class="material-icons">search</i></button>
+            </form>
+          </li>
+        </ul>
+      </nav>
+      <div class="user">
+        <div class="profile">
+          <a href="{{ url_for('profile') }}"><i class="material-icons icon-large">account_circle</i>账户</a>
+        </div>
+        <div class="cart">
+          <a href="{{ url_for('cart') }}">
+            <i class="material-icons">shopping_cart</i>
+            {% if cart_count > 0 %}
+            <span id="cart-count">{{ cart_count }}</span>
+            {% endif %}
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+    <section class="recipe-details">
+        <h2>食谱详情</h2>
+        <div class="recipe-container">
+            <img src="{{ url_for('static', filename='images/recipe.jpg') }}" alt="西红柿炒鸡蛋">
+            <h3>西红柿炒鸡蛋</h3>
+            <p>材料</p>
+            <ul>
+                <li>西红柿 2个</li>
+                <li>鸡蛋 3个</li>
+                <li>盐 适量</li>
+                <li>糖 适量</li>
+                <li>葱花 少许</li>
+                <li>油 适量</li>
+            </ul>
+            <p>步骤</p>
+            <ol>
+                <li>西红柿洗净切块，鸡蛋打入碗中搅匀备用。</li>
+                <li>锅中倒入适量油，烧热后倒入鸡蛋液，迅速炒散，盛出备用。</li>
+                <li>锅中再倒入少许油，加入葱花爆香，倒入切好的西红柿，翻炒均匀。</li>
+                <li>加入适量盐和糖，继续翻炒，直到西红柿变软出汁。</li>
+                <li>倒入炒好的鸡蛋，翻炒均匀，入味后即可出锅。</li>
+            </ol>
+        </div>
+    </section>
+    <footer>
+      <div class="container">
+        <div class="footer-logo">
+          <img src="{{ url_for('static', filename='images/logo.png') }}" alt="速购乐标志">
+        </div>
+        <div class="footer-columns">
+          <div class="footer-column">
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>© 2024 速购乐 · 版权所有</p>
+        </div>
+      </div>
+  </footer>
+</body>
+</html>

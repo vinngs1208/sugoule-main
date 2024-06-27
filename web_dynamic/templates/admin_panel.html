@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='styles/header.css') }}">
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='styles/common.css') }}">
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='styles/footer.css') }}">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        .header {
+            text-align: center;
+            background: #f8f9fa;
+            padding: 20px 0;
+        }
+        .header .logo img {
+            height: 60px;
+        }
+        .header .logo h1 {
+            margin: 0;
+            font-size: 24px;
+        }
+        .main-container {
+            width: 90%;
+            margin: 20px auto;
+            text-align: center;
+        }
+        .data-section h2 {
+            color: #333;
+        }
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        .data-table th, .data-table td {
+            border: 1px solid #ccc;
+            padding: 10px;
+            text-align: left;
+        }
+        .data-table th {
+            background-color: #f2f2f2;
+        }
+        footer {
+            text-align: center;
+            padding: 20px;
+            background: #f8f9fa;
+            color: #666;
+        }
+    </style>
+    <title>管理员面板</title>
+<header class="header">
+    <div class="container">
+        <div class="logo">
+            <a href="#"><img src="{{ url_for('static', filename='images/logo.png') }}" alt="Logo"></a>
+            <h2>速购乐管理员面板</h2>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#users-section">用户信息</a></li>
+                <li><a href="#orders-section">订单信息</a></li>
+                <li><a href="#shipping-section">发货信息</a></li>
+                <li><a href="#products-section">产品信息</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+    <div class="main-container">        
+                <!-- 用户信息 -->
+        <section id="users-section" class="data-section">
+            <h2>用户信息</h2>
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>名称</th>
+                        <th>邮箱</th>
+                        <th>电话</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for user in users %}
+                    <tr>
+                        <td>{{ user.Id }}</td>
+                        <td>{{ user.Name }}</td>
+                        <td>{{ user.Email }}</td>
+                        <td>{{ user.Phone }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </section>
+
+        <!-- 订单信息 -->
+        <section id="orders-section" class="data-section">
+            <h2>订单信息</h2>
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>订单ID</th>
+                        <th>用户ID</th>
+                        <th>状态</th>
+                        <th>总金额</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for order in orders %}
+                    <tr>
+                        <td>{{ order.Id }}</td>
+                        <td>{{ order.UserId }}</td>
+                        <td>{{ order.Status }}</td>
+                        <td>{{ order.Total }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </section>
+
+        <!-- 发货信息 -->
+        <section id="shipping-section" class="data-section">
+            <h2>发货信息</h2>
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>用户ID</th>
+                        <th>街道地址</th>
+                        <th>城市</th>
+                        <th>邮政编码</th>
+                        <th>国家</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for shipping in shippings %}
+                    <tr>
+                        <td>{{ shipping.Id }}</td>
+                        <td>{{ shipping.UserId }}</td>
+                        <td>{{ shipping.StreetAddress }}</td>
+                        <td>{{ shipping.City }}</td>
+                        <td>{{ shipping.PostalCode }}</td>
+                        <td>{{ shipping.Country }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </section>
+        
+        <!-- 产品信息 -->
+        <section id="products-section" class="data-section">
+            <h2>产品信息</h2>
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>名称</th>
+                        <th>描述</th>
+                        <th>价格</th>
+                        <th>分类</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for product in products %}
+                    <tr>
+                        <td>{{ product.Id }}</td>
+                        <td>{{ product.Name }}</td>
+                        <td>{{ product.Description }}</td>
+                        <td>{{ product.Price }}</td>
+                        <td>{{ product.Category }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>       
+            </table>
+        </section>
+
+    </div>
+    <footer>
+        <p>© 2024 速购乐 · 版权所有</p>
+    </footer>
+</body>
+</html>

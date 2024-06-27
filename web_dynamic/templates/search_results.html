@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Icons" rel="stylesheet">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='styles/results.css') }}">
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='styles/header.css') }}">
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='styles/footer.css') }}">
+    <title>Frb: 搜索结果</title>
+</head>
+<body>
+  <header class="header">
+    <div class="container">
+      <div class="logo">
+        <a href="#"><img src="{{ url_for('static', filename='images/logo.png') }}" alt="Logo"></a>
+      </div>
+      <div class="menu-toggle">
+        <i class="material-icons">menu</i>
+      </div>
+      <nav class="show-menu">
+        <ul>
+          <li><a href="{{ url_for('home') }}">首页</a></li>
+          <li><a href="{{ url_for('products') }}">商店</a></li>
+          <li><a href="{{ url_for('recipe') }}">食谱</a></li>
+          <li><a href="{{ url_for('videos') }}">视频</a></li>
+          <li>
+            <form action="/search" method="GET">
+              <input type="search" name="query" placeholder="搜索食品店...">
+              <button type="submit"><i class="material-icons">search</i></button>
+            </form>
+          </li>
+        </ul>
+      </nav>
+      <div class="user">
+        <div class="profile">
+          <a href="{{ url_for('profile') }}"><i class="material-icons icon-large">account_circle</i>账户</a>
+        </div>
+        <div class="cart">
+          <a href="{{ url_for('cart') }}">
+            <i class="material-icons">shopping_cart</i>
+            {% if cart_count > 0 %}
+            <span id="cart-count">{{ cart_count }}</span>
+            {% endif %}
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+    <section class="search-results">
+        <h1>搜索结果</h1>
+        <p>搜索关键词: {{ query }}</p>
+        <hr>
+        {% if products %}
+            <h2>找到的产品</h2>
+            <ul class="product-list">
+                {% for product in products %}
+                    <li class="product-item">
+                        <img src="{{ url_for('static', filename=product[4]) }}" alt="{{ product[1] }}">
+                        <div class="product-info">
+                            <h3>{{ product[1] }}</h3>
+                            <p class="description">{{ product[2] }}</p>
+                            <p class="price">价格: {{ product[3] }}</p>
+                        </div>
+                    </li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p>未找到产品。</p>
+        {% endif %}
+        <hr>
+        <a href="{{ url_for('products') }}">返回产品列表</a>
+    </section>
+    <footer>
+        <div class="container">
+          <div class="footer-logo">
+            <img src="{{ url_for('static', filename='images/logo.png') }}" alt="新鲜篮子Logo">
+          </div>
+          <div class="footer-columns">
+            <div class="footer-column">
+            </div>
+          </div>
+          <div class="footer-bottom">
+            <p>© 2024 速购乐 · 版权所有</p>
+          </div>
+        </div>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Icons" rel="stylesheet">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='styles/confirm.css') }}">
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='styles/header.css') }}">
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='styles/footer.css') }}">
+    <title>速购乐：订单确认</title>
+</head>
+<body>
+  <header class="header">
+    <div class="container">
+      <div class="logo">
+        <a href="#"><img src="{{ url_for('static', filename='images/logo.png') }}" alt="Logo"></a>
+      </div>
+      <div class="menu-toggle">
+        <i class="material-icons">menu</i>
+      </div>
+      <nav class="show-menu">
+        <ul>
+          <li><a href="{{ url_for('home') }}">首页</a></li>
+          <li><a href="{{ url_for('products') }}">购物</a></li>
+          <li><a href="{{ url_for('recipe') }}">食谱</a></li>
+          <li>
+            <form action="/search" method="GET">
+              <input type="search" name="query" placeholder="搜索杂货店...">
+              <button type="submit"><i class="material-icons">search</i></button>
+            </form>
+          </li>
+        </ul>
+      </nav>
+      <div class="user">
+        <div class="profile">
+          <a href="{{ url_for('profile') }}"><i class="material-icons icon-large">account_circle</i>账户</a>
+        </div>
+        <div class="cart">
+          <a href="{{ url_for('cart') }}">
+            <i class="material-icons">shopping_cart</i>
+            {% if cart_count > 0 %}
+            <span id="cart-count">{{ cart_count }}</span>
+            {% endif %}
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+  <h1>感谢您的购物，订单已确认</h1>
+  <div class="order-items">
+    <h2>订单号: {{ order_id }}</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>名称</th>
+          <th>描述</th>
+          <th>价格</th>
+          <th>图片</th>
+          <th>类别</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for product in order_products %}
+        <tr>
+          <td>{{ product[1] }}</td>
+          <td>{{ product[2] }}</td>
+          <td>{{ product[3] }}</td>
+          <td><img src="{{ url_for('static', filename=product[4]) }}" alt="{{ product[1] }}" width="100"></td>
+          <td>{{ product[5] }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    <p>总金额: {{ total_price }} ¥</p>
+  </div>
+  <div class="ship-container">
+    {% for ship in shipping_info %}
+    <h2>配送信息</h2>
+    <p>姓名: {{ ship[2] }}</p>
+    <p>街道地址: {{ ship[3] }}</p>
+    <p>城市: {{ ship[4] }}</p>
+    <p>省/州: {{ ship[5] }}</p>
+    <p>邮政编码: {{ ship[6] }}</p>
+    <p>国家: {{ ship[7] }}</p>
+    {% endfor %}
+  </div>
+  <form action="{{ url_for('home') }}" >
+      <button type="submit">返回首页</button>
+  </form>
+  <footer>
+    <div class="container">
+      <div class="footer-logo">
+        <img src="{{ url_for('static', filename='images/logo.png') }}" alt="速购乐Logo">
+      </div>
+      <div class="footer-columns">
+        <div class="footer-column">
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2024 速购乐 · 版权所有</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
