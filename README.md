@@ -1,3 +1,5 @@
+# 项目
+
 文件里venv已包含需要安装的site-packages
 
 设置数据库
